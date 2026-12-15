@@ -1,0 +1,23 @@
+{
+  "name": "AplicacionBase",
+  "version": "1.0.0",
+  "description": "aplicacion que sirve de base para otras aplicaciones",
+  "main": "index.js",
+  "repository": "https://github.com/IvanJRCH/AplicacionBase",
+  "author": "IvanJRCH",
+  "license": "MIT",
+  "scripts": {
+		"build": "cd gui && yarn run build && cd .. && bun index.js",
+    "compile-linux": "./dist.sh",
+    "compile-windows": "dist.bat"
+	},
+  "dependencies": {
+    "@bunnykit/orm": "^0.3.9",
+    "@kmamal/sdl": "^0.11.13",
+    "@napi-rs/canvas": "^1.2.1",
+    "@p-vbordei/async-mutex": "^0.2.1",
+    "bigjs": "^0.0.3",
+    "dayjs": "^1.11.23",
+    "express": "^5.3.0"
+  }
+}

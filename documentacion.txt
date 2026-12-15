@@ -1,0 +1,22 @@
+
+@kmamal/sdl - para ventana nativa y dibujos
+https://www.npmjs.com/package/@kmamal/sdl?activeTab=readme
+
+dayjs - para fechas
+https://day.js.org/docs/en/installation/installation
+
+bigjs - para numeros
+https://mikemcl.github.io/big.js/
+
+@bunnykit/orm - para base de datos
+https://www.npmjs.com/package/@bunnykit/orm
+
+@p-vbordei/async-mutex - para prevenir condiciones de carrera
+https://www.npmjs.com/package/@p-vbordei/async-mutex
+
+express - para la api del backend
+https://expressjs.com/
+
+@napi-rs/canvas - para usar canvas 2d con @kmamal/sdl
+https://www.npmjs.com/package/@napi-rs/canvas
+
