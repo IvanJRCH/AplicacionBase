@@ -1,12 +1,25 @@
 // AplicacionBase: IvanJRCH
 // Licencia MIT
 
+import os from 'os';
 import sdl from '@kmamal/sdl';
 import { createCanvas } from '@napi-rs/canvas';
 import { servidor } from './servidor';
 
 let port = 7070;
-servidor(port);
+
+function getLocalIP() {
+	const nets = os.networkInterfaces();
+	for (const name of Object.keys(nets)) {
+		for (const net of nets[name] || []) {
+			if (net.family === 'IPv4' && !net.internal) return net.address;
+		}
+	}
+	return '127.0.0.1';
+}
+
+const localIP = getLocalIP();
+servidor(localIP, port);
 
 function openBrowser(url) {
 	try {
@@ -72,7 +85,7 @@ function render () {
     ctx.textAlign = 'left';
 	ctx.fillStyle = '#444444';
 	ctx.font = `700 ${14}px sans-serif`;
-	ctx.fillText(`Servidor activo en http://0.0.0.0:${port}`, 57, 120);
+	ctx.fillText(`Servidor activo en http://${localIP}:${port}`, 57, 120);
 
     const buffer = Buffer.from(ctx.getImageData(0, 0, pixelWidth, pixelHeight).data);
     window.render(pixelWidth, pixelHeight, pixelWidth * 4, 'rgba32', buffer);

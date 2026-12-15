@@ -9,7 +9,7 @@ import { file } from 'bun';
 let app = express();
 app.use('/resources', express.static(path.join(path.dirname(process.execPath), 'resources')));
 
-export async function servidor (puerto) {
+export async function servidor (ip,puerto) {
 
     app.get('/', async (req, res) => {
         const html = await file(indexHtml).text();
@@ -17,7 +17,7 @@ export async function servidor (puerto) {
     });
 
     app.listen(puerto, () => {
-        console.log(`Servidor escuchando en http://0.0.0.0:${puerto}`);
+        console.log(`Servidor escuchando en http://${ip}:${puerto}`);
     });
 
 }
