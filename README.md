@@ -40,7 +40,7 @@ Al ejecutar la app, se levanta el servidor en `http://127.0.0.1:7070` (por defec
 ```bash
 git clone https://github.com/IvanJRCH/AplicacionBase.git
 cd AplicacionBase
-cd gui && yarn && cd .. && yarn
+cd gui && yarn && yarn build && cd .. && yarn
 ```
 
 ## Desarrollo
