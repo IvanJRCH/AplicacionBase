@@ -65,7 +65,7 @@ console.log( "es mayor o igual: ", a_es_mayor_o_igual_que_b("3.00000000000000000
 console.log( "es menor: ", a_es_menor_que_b("1","2") );
 console.log( "es menor o igual: ", a_es_menor_o_igual_que_b("1","2") );
 
-
+// en produccion quitar await db.migrate(); y usar directamente la base de datos sqlite ya migrada
 async function crear_database () {
     // https://github.com/bunnykit/orm/blob/main/docs/quickstart.md
 
