@@ -9,7 +9,10 @@
   "scripts": {
 		"build": "cd gui && yarn run build && cd .. && bun index.js",
     "compile-linux": "./dist.sh",
-    "compile-windows": "dist.bat"
+    "compile-windows": "dist.bat",
+    "migration": "bunx bunny migrate",
+    "test-db": "bunx bunny repl",
+    "start": "bunx bunny"
 	},
   "dependencies": {
     "@bunnykit/orm": "^0.3.9",

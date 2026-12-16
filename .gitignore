@@ -2,3 +2,5 @@ node_modules/
 app-linux-x64
 app-linux-arm64
 *.exe
+logs/*.log
+*.db

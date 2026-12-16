@@ -1,0 +1,26 @@
+
+https://github.com/bunnykit/orm/blob/main/docs/quickstart.md
+
+
+## crear migracion:
+
+bun start make:migration create_users_table
+
+
+## ejecutar migracion:
+
+bun migration
+
+
+## quitar la ultima migracion:
+
+bun start migrate:rollback
+
+
+## crear modelo
+
+bun start make:model User
+
+
+
+
