@@ -17,7 +17,7 @@ const expira = 1000 * 60 * 60 * 24;
 const sessionDb = new Database("./app.db");
 const storePersistente = new SQLiteStore({
   db: sessionDb,
-  ttl: expira, // expiración de la sesion en segundos (coincide con cookie maxAge)
+  ttl: expira / 1000, // 24 horas en segundos
 });
 setInterval(() => storePersistente.prune(), 60 * 60 * 1000); // borra sesiones expiradas cada hora
 app.use(
@@ -28,7 +28,7 @@ app.use(
     store: storePersistente,
     cookie: {
       httpOnly: true,
-      maxAge: expira, // 1 dia
+      maxAge: expira, // 24 horas en milisegundos
     },
   })
 );
