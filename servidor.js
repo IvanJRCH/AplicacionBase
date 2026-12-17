@@ -58,7 +58,9 @@ import {
     a_es_mayor_que_b,
     a_es_mayor_o_igual_que_b,
     a_es_menor_que_b,
-    a_es_menor_o_igual_que_b
+    a_es_menor_o_igual_que_b,
+    porcentaje_de,
+    sumar_porcentaje
 } from './numeros.js';
 
 // ejemplos para trabajar con numeros grandes se puede combinar con la libreria currecy.js para mostrar monedas
@@ -81,6 +83,10 @@ console.log( "es mayor: ", a_es_mayor_que_b("4.00000000000000000000000025","3.00
 console.log( "es mayor o igual: ", a_es_mayor_o_igual_que_b("3.00000000000000000000000026","3.00000000000000000000000025") );
 console.log( "es menor: ", a_es_menor_que_b("1","2") );
 console.log( "es menor o igual: ", a_es_menor_o_igual_que_b("1","2") );
+
+
+console.log( "porcentaje_de: ", porcentaje_de("1","20") );
+console.log( "sumar_porcentaje: ", sumar_porcentaje("1","20") );
 
 
 // fechas

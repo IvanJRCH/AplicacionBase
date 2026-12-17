@@ -72,3 +72,13 @@ export function a_es_menor_o_igual_que_b (a, b) {
     let yb = new Big(b);
     return ab.lte( yb );
 }
+
+// pct = 1 a 100 -> 10% de 100 
+export function porcentaje_de(base, pct) {
+  return new Big(base).mul(pct).div(100).toString();
+}
+
+// 100 + 10% <- pct = 1 a 100
+export function sumar_porcentaje(base, pct) {
+  return new Big(base).mul(new Big(100).plus(pct).div(100)).toString();
+}
