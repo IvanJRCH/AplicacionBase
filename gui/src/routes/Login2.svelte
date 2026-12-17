@@ -10,17 +10,48 @@
     ShieldCheckOutline
   } from "flowbite-svelte-icons";
 
+  import Loading from "./Loading.svelte";
+  let loading = $state(false);
+
+  import { Notyf } from 'notyf';
+  import 'notyf/notyf.min.css';
+  const notyf = new Notyf();
+
   let showPassword = $state(false);
-  let email = $state("");
-  let password = $state("");
+  let email = $state("admin@admin.com");
+  let password = $state("12345678");
   let remember = $state(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // Conecta aquí tu lógica de autenticación
-    console.log({ email, password, remember });
+    loading = true;
+    try {
+      let data = new URLSearchParams();
+      data.append("email",email);
+      data.append("password",password);
+
+      let req = await fetch('/api/login',{
+        method:'POST',
+        body:data
+      });
+    
+      if( req.status == 302 || req.status == 200 ) {
+        notyf.success('ok');
+        window.location.href="/#/Home";
+      }else if( req.status == 400 || req.status == 404 || req.status == 403 || req.status == 500 ) {
+        let json = await req.json();
+        notyf.error(`${json.msg}`);
+      } else{
+        notyf.error('Error');
+      }
+    } catch (e) {
+      notyf.error(`Error: ${e.message}`);
+    }
+    loading = false;
   };
 </script>
+
+<Loading {loading} ></Loading>
 
 <div class="relative min-h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
   <!-- Background -->

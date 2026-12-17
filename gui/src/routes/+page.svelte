@@ -7,14 +7,4 @@
 
 </script>
 
-<Dashboard1>
-
-<Alert>
-<span class="font-medium">Mensaje:</span>
-Hola esto es un ejemplo
-</Alert>
-
-<Button class="mt-2">hola</Button>
-
-</Dashboard1>
-
+<Login2></Login2>

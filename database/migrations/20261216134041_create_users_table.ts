@@ -4,7 +4,9 @@ export default class CreateUsersTable extends Migration {
   async up(): Promise<void> {
     await Schema.create("users", (table) => {
       table.increments("id");
+      table.string("email").unique();
       table.string("name");
+      table.string("password");
       table.timestamps();
     });
   }

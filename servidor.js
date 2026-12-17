@@ -2,6 +2,9 @@
 // Licencia MIT
 
 import express from 'express';
+import { Database } from "bun:sqlite";
+import SQLiteStore from "bun-sqlite-session-store";
+import session from 'express-session';
 import path from 'path';
 import indexHtml from './gui/build/index.html' with { type: 'file' };
 import { file } from 'bun';
@@ -10,6 +13,25 @@ app.use(express.json()); // for parsing application/json
 app.use(express.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
 app.use('/resources', express.static(path.join(path.dirname(process.execPath), 'resources')));
 
+const expira = 1000 * 60 * 60 * 24;
+const sessionDb = new Database("./app.db");
+const storePersistente = new SQLiteStore({
+  db: sessionDb,
+  ttl: expira, // expiración de la sesion en segundos (coincide con cookie maxAge)
+});
+setInterval(() => storePersistente.prune(), 60 * 60 * 1000); // borra sesiones expiradas cada hora
+app.use(
+  session({
+    secret: 'keyboard cat', // cambiar en produccion
+    resave: false,
+    saveUninitialized: true,
+    store: storePersistente,
+    cookie: {
+      httpOnly: true,
+      maxAge: expira, // 1 dia
+    },
+  })
+);
 
 // database
 import { configureBunny, Model } from "@bunnykit/orm";
@@ -19,6 +41,10 @@ import User from "./database/models/User";
 // conectar
 const db = configureBunny(config);
 const connection = Model.getConnection();
+
+
+// contraseñas
+import bcrypt from "bcryptjs";
 
 
 // numeros
@@ -72,6 +98,9 @@ console.log("fecha", fecha(new Date().getTime()));
 
 // api
 import {
+    isAuth,
+    login_usuario,
+    logout_usuario,
     crear_usuario
 } from './api/usuarios_api.js';
 
@@ -88,8 +117,14 @@ async function ejemplo_crear_database () {
     if( usuario ) {
         console.log("user: ", usuario.name);
     } else {
+
+        let salt = await bcrypt.genSalt(10);
+        let hash = await bcrypt.hash("12345678", salt);
+
         let admin = await User.create({
-            name: "admin"
+            name: "admin",
+            email: "admin@admin.com",
+            password: hash,
         });
 
         console.log("user: ", admin.name);
@@ -107,9 +142,42 @@ export async function servidor (ip,puerto) {
         res.type('html').send(html);
     });
 
-    // ejemplo de api
+    app.post('/api/checkAuth',  async (request, response) => {
+        if (request.session.user) {
+            let usuario = await User.find(request.session.user);
+            if(usuario) { 
+                let json = {...usuario};
+                return response.status(200).json({res: true,msg: "ok",user:{
+                    id: json.id,
+                    name: json.name,
+                    email: json.email
+                }});
+            } else {
+                return response.status(403).json({res: false,msg: "prohibido"});
+            }
+        } else {
+            return response.status(403).json({res: false,msg: "prohibido"});
+        }
+    });
+
+    // ejemplos de api
     app.post('/api/crear-usuario', async (request, response) => {
         return await crear_usuario (connection, request, response);
+    });
+
+    app.get('/api/api-privada', isAuth,  async (request, response) => {
+        return response.status(200).json({    
+            res: true,
+            msg: "ok"
+        });
+    });
+
+    app.post('/api/login', express.urlencoded({ extended: false }),  async (request, response, next) => {
+        return await login_usuario (connection, request, response, next);
+    });
+
+    app.get('/api/logout',  async (request, response, next) => {
+        return await logout_usuario (connection, request, response, next);
     });
 
     app.listen(puerto, () => {

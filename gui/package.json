@@ -27,6 +27,7 @@
 	"dependencies": {
 		"flowbite": "^5.0.0",
 		"flowbite-svelte": "^1.33.1",
-		"flowbite-svelte-icons": "^3.1.0"
+		"flowbite-svelte-icons": "^3.1.0",
+		"notyf": "^3.10.0"
 	}
 }
